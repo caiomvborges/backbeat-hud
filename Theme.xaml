@@ -1,0 +1,375 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:BackBeatHud">
+    <!-- Textos: 12, 14, 16, 20, 32 e 40. Espaços: 4, 8, 12, 16 e 24. Cortes: 6 em marcações, 10 nos controles, 14 nos blocos e 28 na moldura. -->
+    <SolidColorBrush x:Key="Surface" Color="#0B0D13"/>
+    <SolidColorBrush x:Key="Plate" Color="#171B27"/>
+    <SolidColorBrush x:Key="PlateHover" Color="#2B3347"/>
+    <!-- Faz as vezes do jogo atrás da barra -->
+    <SolidColorBrush x:Key="Scene" Color="#33475F"/>
+    <SolidColorBrush x:Key="Line" Color="#66738F"/>
+    <SolidColorBrush x:Key="Ink" Color="#EEF4FA"/>
+    <SolidColorBrush x:Key="InkMuted" Color="#9AA5B8"/>
+    <!-- Azul: opção escolhida. Rosa: seção aberta e FPS médio. -->
+    <SolidColorBrush x:Key="Accent" Color="#32C5FF"/>
+    <SolidColorBrush x:Key="AccentPlate" Color="#12384A"/>
+    <SolidColorBrush x:Key="Beat" Color="#FF2E88"/>
+    <SolidColorBrush x:Key="Warning" Color="#FFB45C"/>
+    <FontFamily x:Key="Display">Bahnschrift, Segoe UI</FontFamily>
+
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource InkMuted}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource InkMuted}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="WarningNote" TargetType="TextBlock" BasedOn="{StaticResource Note}">
+        <Setter Property="Foreground" Value="{StaticResource Warning}"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Figure" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style x:Key="Focus">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <local:CutBorder Margin="-4" Cut="12" Stroke="{StaticResource Ink}" StrokeThickness="2"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Escolha única -->
+    <Style x:Key="Choice" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource InkMuted}"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <local:CutBorder x:Name="Box" Background="{StaticResource Plate}" Padding="16,0">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource PlateHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentPlate}"/>
+                            <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Accent}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Liga e desliga um item da barra -->
+    <Style x:Key="Chip" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource InkMuted}"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <local:CutBorder x:Name="Box" Background="{StaticResource Plate}" Padding="16,0">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource PlateHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentPlate}"/>
+                            <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Accent}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Uma das 6 áreas da tela onde a barra pode ficar -->
+    <Style x:Key="Spot" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Area" Background="Transparent" BorderBrush="Transparent" BorderThickness="2">
+                        <ContentPresenter x:Name="Label" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- A barra já está nesta área: o nome só atrapalharia. -->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Label" Property="Visibility" Value="Hidden"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Area" Property="Background" Value="#26FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Area" Property="BorderBrush" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Seções da janela -->
+    <Style x:Key="Section" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource InkMuted}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Width" Value="88"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <local:CutBorder x:Name="Box" Background="Transparent">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource Plate}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource Beat}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Surface}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Swatch" TargetType="RadioButton">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <local:CutBorder x:Name="Ring" Background="Transparent" StrokeThickness="2" Padding="5">
+                        <local:CutBorder Cut="6" Background="{TemplateBinding Background}"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Ring" Property="Stroke" Value="{StaticResource Line}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Ring" Property="Stroke" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Liga e desliga -->
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="MinHeight" Value="28"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <local:CutBorder x:Name="Box" Width="18" Height="18" Cut="6" Background="{StaticResource Plate}"
+                                         Stroke="{StaticResource Line}" VerticalAlignment="Center">
+                            <Path x:Name="Mark" Data="M4,9 L7.5,12.5 L14,5.5" Stroke="{StaticResource Surface}" StrokeThickness="2" Visibility="Collapsed"/>
+                        </local:CutBorder>
+                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}"/>
+                            <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="Background" Value="{StaticResource Plate}"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <local:CutBorder x:Name="Box" Background="{TemplateBinding Background}" Padding="16,0">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Line}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Step" TargetType="RepeatButton">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Interval" Value="100"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <local:CutBorder x:Name="Box" Background="{StaticResource Plate}">
+                        <ContentPresenter x:Name="Sign" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource PlateHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Sign" Property="Opacity" Value="0.35"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botão só com desenho, passado em Tag: fechar, minimizar e remover -->
+    <Style x:Key="Glyph" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <local:CutBorder Background="{TemplateBinding Background}" Cut="6">
+                        <Path x:Name="Sign" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{StaticResource InkMuted}" StrokeThickness="1.5"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Sign" Property="Stroke" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Geometry x:Key="CloseSign">M0,0 L11,11 M11,0 L0,11</Geometry>
+    <Geometry x:Key="MinimizeSign">M0,0 H12</Geometry>
+    <Geometry x:Key="RemoveSign">M0,0 L8,8 M8,0 L0,8</Geometry>
+    <Style x:Key="Remove" TargetType="Button" BasedOn="{StaticResource Glyph}">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Tag" Value="{StaticResource RemoveSign}"/>
+        <Setter Property="ToolTip" Value="Remover"/>
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Ink}"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <local:CutBorder x:Name="Box" Background="{StaticResource Plate}" Stroke="{StaticResource Line}" Padding="8,0">
+                        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"/>
+                    </local:CutBorder>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Accent}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Fina, para não competir com o conteúdo -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="8"/>
+        <Setter Property="MinWidth" Value="8"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.Thumb>
+                            <Thumb>
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <local:CutBorder Background="{StaticResource Line}" Cut="6"/>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Moldura das janelas, com os cortes do logo -->
+    <Style x:Key="Frame" TargetType="local:BrandWindow">
+        <Setter Property="WindowStyle" Value="None"/>
+        <Setter Property="AllowsTransparency" Value="True"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:BrandWindow">
+                    <Grid>
+                        <local:CutBorder Cut="28" Background="{StaticResource Surface}" Stroke="{StaticResource PlateHover}"/>
+                        <AdornerDecorator Margin="8,16">
+                            <ContentPresenter/>
+                        </AdornerDecorator>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,16,32,0">
+                            <Button x:Name="Minimize" Style="{StaticResource Glyph}" Tag="{StaticResource MinimizeSign}" ToolTip="Minimizar"
+                                    AutomationProperties.Name="Minimizar" Command="{x:Static SystemCommands.MinimizeWindowCommand}"/>
+                            <Button Style="{StaticResource Glyph}" Tag="{StaticResource CloseSign}" ToolTip="Fechar"
+                                    AutomationProperties.Name="Fechar" Command="{x:Static SystemCommands.CloseWindowCommand}"/>
+                        </StackPanel>
+                        <Path Data="M0,0 L28,28" Stroke="{StaticResource Beat}" StrokeThickness="3" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                        <Path Data="M0,0 L28,28" Stroke="{StaticResource Accent}" StrokeThickness="3" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ResizeMode" Value="NoResize">
+                            <Setter TargetName="Minimize" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

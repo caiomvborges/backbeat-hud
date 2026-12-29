@@ -1,0 +1,267 @@
+<local:BrandWindow x:Class="BackBeatHud.SettingsWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:local="clr-namespace:BackBeatHud"
+                   Title="BackBeat HUD"
+                   Style="{DynamicResource Frame}"
+                   Width="900"
+                   SizeToContent="Height"
+                   ResizeMode="CanMinimize"
+                   WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Um jogo. Ícone com fundo próprio preenche o bloco; ícone solto fica sobre as cores dele. -->
+            <DataTemplate DataType="{x:Type local:AppArt}">
+                <StackPanel x:Name="Tile" Width="96" Margin="0,0,12,12" Background="Transparent" ToolTip="{Binding FileName}">
+                    <Grid Height="112">
+                        <local:CutBorder Cut="14" Background="{StaticResource Plate}"/>
+                        <local:CutBorder Cut="14" Opacity="0.5">
+                            <local:CutBorder.Background>
+                                <ImageBrush ImageSource="{Binding Backdrop}" Stretch="Fill"/>
+                            </local:CutBorder.Background>
+                        </local:CutBorder>
+                        <TextBlock x:Name="Initial" Text="{Binding Initial}" Style="{StaticResource Figure}" Foreground="{StaticResource InkMuted}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        <Image x:Name="Icon" Source="{Binding Icon}" Width="72" Height="72" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <local:CutBorder x:Name="Cover" Cut="14" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality">
+                            <local:CutBorder.Background>
+                                <ImageBrush ImageSource="{Binding Icon}" Stretch="UniformToFill"/>
+                            </local:CutBorder.Background>
+                        </local:CutBorder>
+                        <!-- Transparente, e não oculto: o teclado e o leitor de tela continuam chegando nele. -->
+                        <Button x:Name="RemoveButton" Style="{StaticResource Remove}" Background="{StaticResource Surface}" Click="OnRemoveGame" Opacity="0"
+                                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4"
+                                AutomationProperties.Name="{Binding Name, StringFormat=Remover {0}}"/>
+                    </Grid>
+                    <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" TextAlignment="Center" Margin="-6,8,-6,0"/>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                        <Setter TargetName="Initial" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsSolid}" Value="True">
+                        <Setter TargetName="Icon" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="Cover" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                    <Trigger SourceName="Tile" Property="IsMouseOver" Value="True">
+                        <Setter TargetName="RemoveButton" Property="Opacity" Value="1"/>
+                    </Trigger>
+                    <Trigger SourceName="RemoveButton" Property="IsKeyboardFocused" Value="True">
+                        <Setter TargetName="RemoveButton" Property="Opacity" Value="1"/>
+                    </Trigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type local:AddGameTile}">
+                <Button Content="Adicionar jogo" Width="96" Height="136" Margin="0,0,12,12" Click="OnAddGame">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <StackPanel Background="Transparent">
+                                <local:CutBorder x:Name="Box" Height="112" Cut="14" Background="Transparent" Stroke="{StaticResource Line}" StrokeThickness="1.5" IsDashed="True">
+                                    <Path Data="M12,0 V24 M0,12 H24" Stroke="{StaticResource Ink}" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </local:CutBorder>
+                                <TextBlock Text="{TemplateBinding Content}" FontSize="12" TextAlignment="Center" Margin="-6,8,-6,0"/>
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource Plate}"/>
+                                    <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Ink}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </DataTemplate>
+
+            <DataTemplate x:Key="ExcludedApp">
+                <local:CutBorder Background="{StaticResource Plate}" Padding="12,4,4,4" Margin="0,0,8,8" ToolTip="{Binding FileName}">
+                    <StackPanel Orientation="Horizontal">
+                        <Image x:Name="Icon" Source="{Binding Icon}" Height="20" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="{Binding Name}" MaxWidth="200" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource Remove}" Click="OnRemoveExcluded" AutomationProperties.Name="{Binding Name, StringFormat=Remover {0}}"/>
+                    </StackPanel>
+                </local:CutBorder>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                        <Setter TargetName="Icon" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Uma sessão, com o desenho das barras do logo -->
+            <DataTemplate DataType="{x:Type local:SessionBar}">
+                <StackPanel Width="40" Margin="0,0,8,0" Background="Transparent" ToolTip="{Binding Description}" AutomationProperties.Name="{Binding Description}">
+                    <Canvas Width="32" Height="96">
+                        <Path Data="{Binding Average}" Fill="{StaticResource Beat}"/>
+                        <Path Data="{Binding Low}" Fill="{StaticResource Accent}"/>
+                    </Canvas>
+                    <TextBlock Text="{Binding Label}" Style="{StaticResource Note}" TextWrapping="NoWrap" TextAlignment="Center" Margin="-4,4,-4,0"/>
+                </StackPanel>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel x:Name="Page" Margin="16,0">
+            <StackPanel Orientation="Horizontal">
+                <!-- Mesmo desenho de assets/backbeat-hud.svg -->
+                <Viewbox Width="36" Height="36">
+                    <Canvas Width="96" Height="96">
+                        <Path Fill="{StaticResource Plate}" Data="M0,0 78,0 96,18 96,96 18,96 0,78Z"/>
+                        <Path Fill="{StaticResource Accent}" Data="M15,49h12v28H15z M33,49h12v28H33z M51,49h12v28H51z M69,49h12v28H69z"/>
+                        <Path Fill="{StaticResource Beat}" Data="M33,27l12,-8v26H33z M69,27l12,-8v26H69z"/>
+                    </Canvas>
+                </Viewbox>
+                <TextBlock Text="BackBeat HUD" Style="{StaticResource Heading}" FontWeight="Bold" Margin="12,0,24,0"/>
+                <StackPanel Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Cycle">
+                    <RadioButton x:Name="GamesTab" Content="Jogos" GroupName="Section" Style="{StaticResource Section}" IsChecked="True"/>
+                    <RadioButton x:Name="BarTab" Content="Barra" GroupName="Section" Style="{StaticResource Section}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- A seção Jogos usa a altura da Barra, para a janela não mudar de tamanho na troca. -->
+            <Grid Margin="0,16,0,0">
+                <StackPanel x:Name="BarSection" Visibility="Hidden">
+                    <local:CutBorder Background="{StaticResource PlateHover}" Cut="14" Padding="8" Height="328">
+                        <Grid x:Name="PreviewArea" Background="{StaticResource Scene}">
+                            <Rectangle Opacity="0.5">
+                                <Rectangle.Fill>
+                                    <ImageBrush ImageSource="{Binding Art.Backdrop}" Stretch="Fill"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <UniformGrid x:Name="Positions" Rows="2" Columns="3" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                            <Viewbox x:Name="PreviewBox" StretchDirection="DownOnly" IsHitTestVisible="False">
+                                <local:BarView x:Name="Preview" AutomationProperties.Name="Pré-visualização da barra"/>
+                            </Viewbox>
+                        </Grid>
+                    </local:CutBorder>
+                    <TextBlock x:Name="PreviewNote" Style="{StaticResource Note}" Margin="0,4,0,0"/>
+
+                    <DockPanel Margin="0,16,0,0">
+                        <TextBlock Text="Itens" Width="56" Style="{StaticResource FieldLabel}"/>
+                        <StackPanel x:Name="ItemChoices" Orientation="Horizontal"/>
+                    </DockPanel>
+                    <TextBlock x:Name="FpsNotice" Style="{StaticResource WarningNote}" Margin="56,4,0,0" Visibility="Collapsed"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Estilo" Width="56" Style="{StaticResource FieldLabel}"/>
+                        <StackPanel x:Name="StyleChoices" Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        <TextBlock Text="Fonte" Style="{StaticResource FieldLabel}" Margin="16,0,12,0"/>
+                        <RepeatButton x:Name="SmallerFont" Style="{StaticResource Step}" AutomationProperties.Name="Diminuir a fonte">
+                            <Path Data="M0,5 H10" Width="10" Height="10" Stroke="{StaticResource Ink}" StrokeThickness="1.5"/>
+                        </RepeatButton>
+                        <TextBlock x:Name="FontSizeText" Width="56" TextAlignment="Center" VerticalAlignment="Center"/>
+                        <RepeatButton x:Name="LargerFont" Style="{StaticResource Step}" AutomationProperties.Name="Aumentar a fonte">
+                            <Path Data="M0,5 H10 M5,0 V10" Width="10" Height="10" Stroke="{StaticResource Ink}" StrokeThickness="1.5"/>
+                        </RepeatButton>
+                        <TextBlock Text="Cor" Style="{StaticResource FieldLabel}" Margin="24,0,8,0"/>
+                        <StackPanel x:Name="ColorChoices" Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                    </StackPanel>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox x:Name="ShowOutside" Content="Mostrar também fora dos jogos" VerticalAlignment="Top"/>
+                        <StackPanel Grid.Column="1">
+                            <CheckBox x:Name="CpuTemperature" Content="Ler a temperatura da CPU"/>
+                            <TextBlock x:Name="CpuNotice" Style="{StaticResource Note}" Margin="26,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!-- A barra de rolagem fica na margem da janela, sem estreitar os blocos. -->
+                <ScrollViewer x:Name="GamesSection" Height="{Binding ActualHeight, ElementName=BarSection}" Margin="-8,0,-16,0"
+                              VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Margin="8,0,0,0">
+                        <Grid x:Name="LastGame" Width="852" Height="208" HorizontalAlignment="Left" Margin="0,0,0,16" Visibility="Collapsed">
+                            <local:CutBorder Cut="28" Background="{StaticResource Plate}"/>
+                            <local:CutBorder Cut="28" Opacity="0.4">
+                                <local:CutBorder.Background>
+                                    <ImageBrush ImageSource="{Binding Art.Backdrop}" Stretch="Fill"/>
+                                </local:CutBorder.Background>
+                            </local:CutBorder>
+                            <DockPanel Margin="32,16,32,16">
+                                <StackPanel DockPanel.Dock="Right" Width="200" Margin="24,8,0,0">
+                                    <TextBlock Text="Últimas sessões" Margin="0,0,0,12"/>
+                                    <ItemsControl ItemsSource="{Binding Sessions}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                    <StackPanel Orientation="Horizontal" Margin="4,8,0,0">
+                                        <Rectangle Width="8" Height="8" Fill="{StaticResource Beat}"/>
+                                        <TextBlock Text="FPS médio" Style="{StaticResource Note}" Margin="6,0,16,0"/>
+                                        <Rectangle Width="8" Height="8" Fill="{StaticResource Accent}"/>
+                                        <TextBlock Text="1% low" Style="{StaticResource Note}" Margin="6,0,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <DockPanel DockPanel.Dock="Bottom">
+                                    <Button x:Name="OpenHistory" DockPanel.Dock="Right" Content="Abrir histórico" Background="{StaticResource PlateHover}" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Width="112">
+                                            <TextBlock Text="Minutos" Style="{StaticResource Note}"/>
+                                            <TextBlock Text="{Binding Record.Minutes}" Style="{StaticResource Figure}"/>
+                                        </StackPanel>
+                                        <StackPanel Width="128" Margin="16,0,0,0">
+                                            <TextBlock Text="FPS médio" Style="{StaticResource Note}"/>
+                                            <TextBlock Text="{Binding Record.AverageFps}" Style="{StaticResource Figure}"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="1% low" Style="{StaticResource Note}"/>
+                                            <TextBlock Text="{Binding Record.OnePercentLowFps}" Style="{StaticResource Figure}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DockPanel>
+                                <Image Source="{Binding Art.Icon}" Width="112" Height="112" Margin="0,0,16,8" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <!-- Nome longo diminui em vez de ser cortado. -->
+                                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="48">
+                                        <TextBlock Text="{Binding Art.Name}" Style="{StaticResource Heading}" FontSize="40" FontWeight="Bold"/>
+                                    </Viewbox>
+                                    <TextBlock Text="{Binding Record.StartedAt, StringFormat='Última sessão: {0}'}" Foreground="{StaticResource InkMuted}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Grid>
+
+                        <TextBlock Text="Meus jogos" Style="{StaticResource Heading}"/>
+                        <TextBlock Style="{StaticResource Note}" Margin="0,0,0,12" Text="Jogos em tela cheia são reconhecidos sozinhos. Adicione aqui os que não forem."/>
+                        <!-- A margem negativa acomoda o espaço que sobra à direita do último bloco. -->
+                        <ItemsControl x:Name="IncludedApps" Focusable="False" Margin="0,0,-12,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+
+                        <DockPanel Width="852" HorizontalAlignment="Left" Margin="0,0,0,8">
+                            <Button x:Name="AddExcluded" DockPanel.Dock="Right" Content="Ignorar um app"/>
+                            <StackPanel>
+                                <TextBlock Text="Ignorados" Style="{StaticResource Heading}" FontSize="16"/>
+                                <TextBlock Style="{StaticResource Note}" Text="Navegadores, Office, players e launchers comuns já ficam de fora."/>
+                            </StackPanel>
+                        </DockPanel>
+                        <ItemsControl x:Name="ExcludedApps" Focusable="False" Margin="0,0,0,-8" ItemTemplate="{StaticResource ExcludedApp}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <TextBlock x:Name="SaveNotice" Style="{StaticResource WarningNote}" Margin="0,12,0,0" Visibility="Collapsed"/>
+            <TextBlock x:Name="Usage" Style="{StaticResource Note}" Margin="0,12,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</local:BrandWindow>
