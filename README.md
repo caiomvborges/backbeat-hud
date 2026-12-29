@@ -6,6 +6,14 @@ Barra para Windows que mostra, por cima do jogo, o FPS, o uso do PC e a música 
 
 ![Seção Barra da tela de configuração](docs/tela-barra.png)
 
+## Baixar e instalar
+
+1. Instale o [Runtime do .NET 10 para desktop](https://dotnet.microsoft.com/download/dotnet/10.0), versão x64, se ainda não tiver.
+2. Baixe o zip da [versão mais recente](https://github.com/caiomvborges/backbeat-hud/releases/latest) e extraia a pasta inteira.
+3. Abra `BackBeatHUD.exe`. Para ver o FPS, abra como administrador ou entre no grupo Usuários de Log de Desempenho do Windows.
+
+O programa não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez.
+
 ## O que a barra mostra
 
 | Item | Valor |
