@@ -77,4 +77,4 @@ Medido em 29/12/2026, durante 21 minutos de League of Legends, somando o app e o
 - [PresentMon](https://github.com/GameTechDev/PresentMon) 2.6.1, licença MIT, incluído em `tools`
 - [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 0.9.6, licença MPL 2.0
 
-A especificação completa está em [docs/SPEC.md](docs/SPEC.md).
+A especificação completa está em [docs/SPEC.md](docs/SPEC.md) e as regras visuais, em [docs/DESIGN.md](docs/DESIGN.md).
