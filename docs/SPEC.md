@@ -82,6 +82,7 @@ Tela escura, em duas seções, com moldura própria e os cortes do logo no lugar
 4. Fonte: tamanho de 8 a 32 px, de 1 em 1
 5. Cor: `#F2F2F2`, `#E02020`, `#FF6A00`, `#6DD400`, `#44D62C`, `#32C5FF` (padrão)
 6. Opção "Mostrar também fora dos jogos", desligada por padrão
+7. Opção "Iniciar com o Windows", desligada por padrão. Abre direto na bandeja e fica no registro do usuário, não no JSON
 
 Rodapé das duas seções: consumo atual de RAM e CPU do app.
 

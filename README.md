@@ -53,7 +53,8 @@ Com `--tray`, o app abre direto na bandeja, sem a tela de configuração.
 
 1. Abra o app e ajuste a barra na seção **Barra**.
 2. Jogos em tela cheia são reconhecidos sozinhos. Adicione os outros em **Jogos**.
-3. Feche a janela. O app continua na bandeja, com as opções de configurar, mostrar ou ocultar a barra e sair.
+3. Para abrir o app junto com o PC, marque **Iniciar com o Windows**. Ele abre direto na bandeja.
+4. Feche a janela. O app continua na bandeja, com as opções de configurar, mostrar ou ocultar a barra e sair.
 
 A configuração e o histórico ficam em `%AppData%\BackBeatHUD`, nos arquivos `settings.json` e `historico.csv`.
 

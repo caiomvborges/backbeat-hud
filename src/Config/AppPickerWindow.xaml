@@ -67,7 +67,7 @@
                     </GroupStyle>
                 </ListBox.GroupStyle>
             </ListBox>
-            <TextBlock x:Name="Empty" Style="{StaticResource Note}" Margin="12" Text="Procurando apps"/>
+            <TextBlock x:Name="Empty" Style="{StaticResource Note}" Margin="12" VerticalAlignment="Top" Text="Procurando apps"/>
         </Grid>
     </DockPanel>
 </local:BrandWindow>

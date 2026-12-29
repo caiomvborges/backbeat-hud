@@ -77,7 +77,7 @@ public partial class AppPickerWindow : BrandWindow
             case Key.Escape:
                 Close();
                 break;
-            case Key.Enter when !Browse.IsKeyboardFocused && Apps.SelectedItem is AppEntry app:
+            case Key.Enter when Keyboard.FocusedElement is not Button && Apps.SelectedItem is AppEntry app:
                 Choose(app.FileName);
                 break;
             case Key.Down when Search.IsKeyboardFocused && Apps.Items.Count > 0:
@@ -96,7 +96,7 @@ public partial class AppPickerWindow : BrandWindow
 
     private void BrowseFile()
     {
-        var dialog = new OpenFileDialog { Title = "Escolher programa", Filter = "Programas (*.exe)|*.exe" };
+        var dialog = new OpenFileDialog { Title = "Escolher app", Filter = "Apps (*.exe)|*.exe" };
         if (dialog.ShowDialog(this) == true) Choose(Path.GetFileName(dialog.FileName));
     }
 

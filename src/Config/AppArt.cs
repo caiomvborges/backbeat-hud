@@ -17,6 +17,9 @@ public sealed partial record AppArt(string FileName, string Name, ImageSource? I
 
     public string Initial => Name[..1].ToUpperInvariant();
 
+    /// <summary>Nome inteiro, que pode não caber no bloco, e o executável.</summary>
+    public string Tip => $"{Name}\n{FileName}";
+
     /// <summary>Sem o executável no PC: só o nome.</summary>
     public static AppArt CreateEmpty(string fileName) => new(fileName, GameDetector.ToName(fileName), null, null, false);
 
@@ -31,7 +34,7 @@ public sealed partial record AppArt(string FileName, string Name, ImageSource? I
 
     private static AppArt Create(string fileName, string path)
     {
-        var name = CleanName(AppCatalog.GetDescription(path));
+        var name = AppCatalog.GetDescription(path);
         if (LoadIcon(path, IconSize) is not { } icon) return new AppArt(fileName, name, null, null, false);
 
         var stride = icon.PixelWidth * 4;
@@ -109,7 +112,7 @@ public sealed partial record AppArt(string FileName, string Name, ImageSource? I
     }
 
     // "League of Legends (TM) Client" vira "League of Legends", e "Icarus-Win64-Shipping", "Icarus".
-    private static string CleanName(string name)
+    internal static string CleanName(string name)
     {
         var clean = NoisePattern().Replace(name, "").Trim();
         return clean.Length > 0 ? clean : name;

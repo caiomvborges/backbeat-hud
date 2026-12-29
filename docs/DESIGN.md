@@ -89,7 +89,7 @@ Use `CutBorder` para qualquer forma com corte. Não há cantos arredondados nem 
 |---|---|---|
 | Aba | `Section` | Rosa quando aberta |
 | Escolha única | `Choice` | Azul quando escolhida |
-| Item da barra | `Chip` | Mesmo visual, liga e desliga |
+| Item da barra | `Chip` | Tem caixa de marcar: vários podem ficar ligados. Sem caixa, é escolha única |
 | Cor da barra | `Swatch` | Contorno claro na escolhida |
 | Posição da barra | `Spot` | Área clicável sobre a prévia |
 | Mais e menos | `Step` | Repete ao manter pressionado |
@@ -106,7 +106,7 @@ Use `CutBorder` para qualquer forma com corte. Não há cantos arredondados nem 
 - Têm 96 x 112, com o nome embaixo.
 - Ícone com fundo próprio preenche o bloco. Ícone solto fica com 72 px, sobre uma mistura das cores dele.
 - Sem ícone, mostra a inicial do nome.
-- O botão de remover aparece com o mouse ou o foco do teclado.
+- A dica traz o nome inteiro e o executável.
 - O último bloco, tracejado, adiciona um jogo.
 
 **Gráfico de sessões**
@@ -114,7 +114,7 @@ Use `CutBorder` para qualquer forma com corte. Não há cantos arredondados nem 
 - Até 4 sessões do mesmo jogo, da mais antiga para a mais recente.
 - Azul vai até o 1% low. A ponta rosa vai daí até o FPS médio.
 - A maior média define a altura total.
-- O rótulo é a hora, se todas forem do mesmo dia, ou a data.
+- O rótulo é a data ou, se ela se repetir, a hora. A dica mostra as duas.
 
 ## Barra durante o jogo
 

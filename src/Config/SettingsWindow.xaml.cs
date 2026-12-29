@@ -43,6 +43,9 @@ public partial class SettingsWindow : BrandWindow
 
         ShowOutside.IsChecked = settings.ShowOutsideGames;
         OnToggled(ShowOutside, on => settings.ShowOutsideGames = on);
+        StartWithWindows.IsChecked = WindowsStartup.IsEnabled;
+        StartWithWindows.Checked += (_, _) => SetStartup(true);
+        StartWithWindows.Unchecked += (_, _) => SetStartup(false);
         CpuTemperature.IsChecked = settings.ReadCpuTemperature;
         OnToggled(CpuTemperature, on => settings.ReadCpuTemperature = on);
 
@@ -182,6 +185,16 @@ public partial class SettingsWindow : BrandWindow
     {
         button.Checked += (_, _) => { set(true); OnChanged(); };
         button.Unchecked += (_, _) => { set(false); OnChanged(); };
+    }
+
+    private void SetStartup(bool enabled)
+    {
+        // Também é chamado ao desfazer a marcação abaixo, quando nada muda no Windows.
+        if (enabled == WindowsStartup.IsEnabled) return;
+
+        var saved = WindowsStartup.TrySet(enabled);
+        SetNotice(StartupNotice, saved ? null : "O Windows não permitiu a mudança. Ajuste em Configurações, Aplicativos, Inicialização.");
+        StartWithWindows.IsChecked = WindowsStartup.IsEnabled;
     }
 
     private void ShowSection()

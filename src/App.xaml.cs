@@ -9,7 +9,7 @@ namespace BackBeatHud;
 public partial class App : Application
 {
     /// <summary>Abre direto na bandeja, sem mostrar a configuração.</summary>
-    private const string TrayArgument = "--tray";
+    internal const string TrayArgument = "--tray";
 
     private Mutex? _singleInstance;
     private Settings _settings = null!;
@@ -26,6 +26,9 @@ public partial class App : Application
 
     // Escolha em Mostrar/Ocultar na bandeja. Null segue a detecção do jogo.
     private bool? _manualVisibility;
+
+    // Ao sair, a barra fecha antes da configuração e não pode mais ser mostrada.
+    private bool _isClosing;
 
     private bool IsBarOnByDefault => _settings.ShowOutsideGames || _detector.HasGames;
 
@@ -56,7 +59,11 @@ public partial class App : Application
         _model.Apply(_settings);
         _bar = new BarWindow(_model);
         _bar.Apply(_settings);
-        _bar.Closed += (_, _) => Shutdown();
+        _bar.Closed += (_, _) =>
+        {
+            _isClosing = true;
+            Shutdown();
+        };
 
         _tray = new TrayIcon { IsBarOn = () => _manualVisibility ?? IsBarOnByDefault };
         _tray.ConfigureRequested += OpenSettings;
@@ -161,6 +168,8 @@ public partial class App : Application
     private void ReleaseSettingsWindow()
     {
         _settingsWindow = null;
+        if (_isClosing) return;
+
         Detect();
 
         // O app aloca tão pouco que o GC demoraria a devolver sozinho a memória da janela.

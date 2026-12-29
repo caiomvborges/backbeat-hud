@@ -87,8 +87,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
-                    <local:CutBorder x:Name="Box" Background="{StaticResource Plate}" Padding="16,0">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <local:CutBorder x:Name="Box" Background="{StaticResource Plate}" Padding="12,0">
+                        <StackPanel Orientation="Horizontal">
+                            <local:CutBorder x:Name="Tick" Width="18" Height="18" Cut="6" Stroke="{StaticResource Line}" VerticalAlignment="Center">
+                                <Path x:Name="Mark" Data="M4,9 L7.5,12.5 L14,5.5" Stroke="{StaticResource Surface}" StrokeThickness="2" Visibility="Collapsed"/>
+                            </local:CutBorder>
+                            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
                     </local:CutBorder>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -96,7 +101,9 @@
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentPlate}"/>
-                            <Setter TargetName="Box" Property="Stroke" Value="{StaticResource Accent}"/>
+                            <Setter TargetName="Tick" Property="Background" Value="{StaticResource Accent}"/>
+                            <Setter TargetName="Tick" Property="Stroke" Value="{StaticResource Accent}"/>
+                            <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
                             <Setter Property="Foreground" Value="{StaticResource Ink}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -295,6 +302,7 @@
     </Style>
 
     <Style TargetType="TextBox">
+        <Setter Property="FontSize" Value="16"/>
         <Setter Property="Foreground" Value="{StaticResource Ink}"/>
         <Setter Property="CaretBrush" Value="{StaticResource Ink}"/>
         <Setter Property="Height" Value="36"/>

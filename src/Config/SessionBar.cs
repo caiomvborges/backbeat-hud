@@ -21,13 +21,13 @@ public sealed record SessionBar(string Label, string Description, Geometry Avera
             .ToList();
         if (sessions.Count == 0) return [];
 
-        // "28/12/2026 23:25": a hora distingue sessões do mesmo dia; em dias diferentes, vale a data.
-        var sameDay = sessions.DistinctBy(session => session.Record.StartedAt.Split(' ')[0]).Count() == 1;
+        // "28/12/2026 23:25": a data só serve de rótulo se não se repetir. A dica mostra as duas.
+        var useTime = sessions.DistinctBy(session => session.Record.StartedAt.Split(' ')[0]).Count() < sessions.Count;
         var max = sessions.Max(session => session.Average);
         return sessions.ConvertAll(session =>
         {
             var parts = session.Record.StartedAt.Split(' ');
-            var label = sameDay ? parts[^1] : parts[0][..Math.Min(5, parts[0].Length)];
+            var label = useTime ? parts[^1] : parts[0][..Math.Min(5, parts[0].Length)];
             var top = Height - (Height * session.Average / max);
             var split = Height - (Height * Math.Min(session.Low, session.Average) / max);
             return new SessionBar(label,

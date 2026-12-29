@@ -147,14 +147,14 @@ public static class AppCatalog
     {
         try
         {
-            if (FileVersionInfo.GetVersionInfo(path).FileDescription?.Trim() is { Length: > 0 } description) return description;
+            if (FileVersionInfo.GetVersionInfo(path).FileDescription?.Trim() is { Length: > 0 } description) return AppArt.CleanName(description);
         }
         catch (IOException)
         {
             // Sem acesso ao arquivo: o nome do executável basta.
         }
 
-        return Path.GetFileNameWithoutExtension(path);
+        return AppArt.CleanName(Path.GetFileNameWithoutExtension(path));
     }
 
     /// <summary>

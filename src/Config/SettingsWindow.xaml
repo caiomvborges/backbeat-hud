@@ -16,7 +16,7 @@
 
             <!-- Um jogo. Ícone com fundo próprio preenche o bloco; ícone solto fica sobre as cores dele. -->
             <DataTemplate DataType="{x:Type local:AppArt}">
-                <StackPanel x:Name="Tile" Width="96" Margin="0,0,12,12" Background="Transparent" ToolTip="{Binding FileName}">
+                <StackPanel x:Name="Tile" Width="96" Margin="0,0,12,12" Background="Transparent" ToolTip="{Binding Tip}">
                     <Grid Height="112">
                         <local:CutBorder Cut="14" Background="{StaticResource Plate}"/>
                         <local:CutBorder Cut="14" Opacity="0.5">
@@ -78,7 +78,7 @@
             </DataTemplate>
 
             <DataTemplate x:Key="ExcludedApp">
-                <local:CutBorder Background="{StaticResource Plate}" Padding="12,4,4,4" Margin="0,0,8,8" ToolTip="{Binding FileName}">
+                <local:CutBorder Background="{StaticResource Plate}" Padding="12,4,4,4" Margin="0,0,8,8" ToolTip="{Binding Tip}">
                     <StackPanel Orientation="Horizontal">
                         <Image x:Name="Icon" Source="{Binding Icon}" Height="20" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"/>
                         <TextBlock Text="{Binding Name}" MaxWidth="200" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -167,7 +167,11 @@
                             <ColumnDefinition/>
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
-                        <CheckBox x:Name="ShowOutside" Content="Mostrar também fora dos jogos" VerticalAlignment="Top"/>
+                        <StackPanel>
+                            <CheckBox x:Name="ShowOutside" Content="Mostrar também fora dos jogos"/>
+                            <CheckBox x:Name="StartWithWindows" Content="Iniciar com o Windows" ToolTip="Abre direto na bandeja"/>
+                            <TextBlock x:Name="StartupNotice" Style="{StaticResource WarningNote}" Margin="26,0,16,0" Visibility="Collapsed"/>
+                        </StackPanel>
                         <StackPanel Grid.Column="1">
                             <CheckBox x:Name="CpuTemperature" Content="Ler a temperatura da CPU"/>
                             <TextBlock x:Name="CpuNotice" Style="{StaticResource Note}" Margin="26,0,0,0"/>
