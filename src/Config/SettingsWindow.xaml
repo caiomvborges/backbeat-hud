@@ -11,7 +11,7 @@
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Theme.xaml"/>
+                <ResourceDictionary Source="../Theme/Theme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Um jogo. Ícone com fundo próprio preenche o bloco; ícone solto fica sobre as cores dele. -->

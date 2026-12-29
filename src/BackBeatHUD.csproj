@@ -16,7 +16,7 @@
     <Product>BackBeat HUD</Product>
     <AssemblyTitle>BackBeat HUD</AssemblyTitle>
     <Version>0.1.0</Version>
-    <ApplicationIcon>assets\backbeat-hud.ico</ApplicationIcon>
+    <ApplicationIcon>..\assets\backbeat-hud.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
 
     <!-- Menos threads e heaps do GC: o app aloca muito pouco. -->
@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="tools\PresentMon-2.6.1-x64.exe" Link="PresentMon.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+    <None Include="..\tools\PresentMon-2.6.1-x64.exe" Link="PresentMon.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
   </ItemGroup>
 
 </Project>

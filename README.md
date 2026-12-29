@@ -4,7 +4,7 @@
 
 Barra para Windows que mostra, por cima do jogo, o FPS, o uso do PC e a música que está tocando. Substitui a barra do Razer Cortex, sem o restante do programa.
 
-![Seção Barra da tela de configuração](assets/tela-barra.png)
+![Seção Barra da tela de configuração](docs/tela-barra.png)
 
 ## O que a barra mostra
 
@@ -40,7 +40,7 @@ Cada item pode ser desligado. Posição, estilo, tamanho da fonte e cor também 
 Na pasta do projeto:
 
 ```powershell
-dotnet publish BackBeatHUD.csproj -c Release -o publish
+dotnet publish src\BackBeatHUD.csproj -c Release -o publish
 ```
 
 ```powershell
@@ -77,4 +77,4 @@ Medido em 29/12/2026, durante 21 minutos de League of Legends, somando o app e o
 - [PresentMon](https://github.com/GameTechDev/PresentMon) 2.6.1, licença MIT, incluído em `tools`
 - [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 0.9.6, licença MPL 2.0
 
-A especificação completa está em [SPEC_1.md](SPEC_1.md).
+A especificação completa está em [docs/SPEC.md](docs/SPEC.md).
